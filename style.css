@@ -1,0 +1,1768 @@
+/*@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+#blocks {
+    width: 200px;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+    padding: 10px;
+    box-sizing: border-box;
+    position: fixed;
+    left:20px;
+    top: 60px;
+    bottom: 0;
+    z-index: 10;
+}
+#gjs {
+    margin-left: 200px;
+    height: 100vh;
+}
+
+.gjs-editor {
+    height: 100vh;
+}
+
+body.fullscreen-mode {
+    overflow: hidden;
+}
+body:not(.fullscreen-mode) {
+    overflow: auto;
+}
+
+body { background-color: #BF9252; font-family: Arial, sans-serif; }
+
+html {
+    overflow-y: scroll;
+}
+
+/* Googlefont Poppins CDN Link */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+/*body{min-height: 50vh;}*/
+
+.content {
+    margin-top: 20px;
+    padding: 1px;
+}
+
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /*height: 100%;*/
+    height: 50px;
+    background: #ff9600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    z-index: 99;
+}
+nav .navbar{
+    height: 100%;
+    max-width: 1250px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: auto;
+    /* background: red; */
+    padding: 0 13px;
+}
+.navbar .logo a{
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+nav .navbar .nav-links{
+    line-height: 50px;
+    height: 100%;
+}
+nav .navbar .links{
+    display: flex;
+}
+nav .navbar .links li{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0 14px;
+}
+nav .navbar .links li a{
+    height: 100%;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+}
+.links li:hover .htmlcss-arrow,
+.links li:hover .js-arrow{
+    transform: rotate(180deg);
+}
+nav .navbar .links li .arrow{
+    /* background: red; */
+    height: 100%;
+    width: 22px;
+    line-height: 50px;
+    text-align: center;
+    display: inline-block;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+nav .navbar .links li .sub-menu{
+    position: absolute;
+    top: 50px;
+    left: 0;
+    line-height: 40px;
+    background: #ff9600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 4px 4px;
+    display: none;
+    z-index: 2;
+}
+nav .navbar .links li:hover .htmlCss-sub-menu,
+nav .navbar .links li:hover .js-sub-menu{
+    display: block;
+    padding: 0;
+}
+.navbar .links li .sub-menu li{
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.navbar .links li .sub-menu a{
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+}
+.navbar .links li .sub-menu .more-arrow{
+    line-height: 40px;
+}
+.navbar .links li .htmlCss-more-sub-menu{
+    /* line-height: 40px; */
+}
+.navbar .links li .sub-menu .more-sub-menu{
+    position: absolute;
+    top: 0;
+    left: 100%;
+    border-radius: 0 4px 4px 4px;
+    z-index: 1;
+    display: none;
+}
+.links li .sub-menu .more:hover .more-sub-menu{
+    display: block;
+}
+.navbar .login-box{
+    position: relative;
+    height: 40px;
+    width: 40px;
+}
+
+.navbar .login-box i{ /**/
+    /*position: absolute;*/
+    height: 100%;
+    width: 100%;
+    line-height: 40px;
+    text-align: center;
+    font-size: 22px;
+    color: #fff;
+    /*font-weight: 100;*/
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    display: flex;
+    align-items: flex-end;
+    gap: 18px; /* aralarında biraz daha boşluk olsun */
+    white-space: nowrap; /* metnin alt satıra geçmesini önler */
+
+}
+
+/* Start Login */
+.navbar .login-box {
+    position: relative;
+    height: 40px;
+    width: 40px;
+    z-index: 1000;
+}
+
+.navbar .login-box .input-box{
+    position: absolute;
+    right: calc(100% - 40px);
+    top: 80px;
+    height: 190px;
+    width: 300px;
+    background: #ff9600;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.navbar .login-box .input-box {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    width: 300px;
+    background: #ff9600;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+    z-index: 1001;
+    overflow: visible;
+}
+
+.navbar.showInput .login-box .input-box {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(10px);
+}
+
+.login-box .input-box::before {
+    display: none; /* Ok işaretini kaldırıyoruz */
+}
+
+.login-box .input-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-box .input-box input {
+    width: 100% !important;
+    position: static !important;
+    transform: none !important;
+    padding: 10px 15px !important;
+}
+
+.login-box .input-box input[type="submit"] {
+    background: #fff;
+    color: #ff9600;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/*1*/
+
+/* Logged user styles */
+.login-box .logged-user {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: #fff;
+    cursor: pointer;
+    margin-left: 30px;
+}
+
+.login-box .logged-user span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-box .logged-user .logout-btn {
+    font-size: 22px;
+    transition: all 0.3s ease;
+    line-height: 50px; /* Dikey ortalama için */
+    outline-width: thin;
+}
+
+.login-box .logged-user .logout-btn:hover {
+    color: #ff0000;
+    transform: scale(1.1);
+}
+
+/*2*/
+
+.logged-user {
+    display: flex;
+    align-items: center;
+    gap: 18px; /* aralarında biraz daha boşluk olsun */
+    white-space: nowrap; /* metnin alt satıra geçmesini önler */
+}
+
+.logout-btn {
+    cursor: pointer;
+    font-size: 20px; /* ikon boyutunu ayarlamak istersen */
+}
+
+/* Gerekirse login-box genişliğini artır */
+.login-box {
+    min-width: 150px; /* içeriğe uygun genişlik ayarla */
+}
+
+
+
+
+
+
+/* Navbar içindeki diğer öğelerle hizalamak için */
+.navbar .links li a,
+.navbar .logged-user {
+    display: inline-flex;
+    align-items: center;
+    height: 50px;
+}
+
+
+/* End Login */
+
+.navbar.showInput .login-box .input-box{
+    top: 40px;
+    opacity: 1;
+    pointer-events: auto;
+    background: #ff9600;
+}
+
+
+.login-box .input-box::before{
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    background: #ff9600;
+    right: 10px;
+    top: -6px;
+    transform: rotate(45deg);
+}
+.login-box .input-box input{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 4px;
+    transform: translate(-50%, -50%);
+    height: 35px;
+    width: 280px;
+    outline: none;
+    padding: 0 15px;
+    font-size: 16px;
+    border: none;
+}
+.navbar .nav-links .sidebar-logo{
+    display: none;
+}
+.navbar .bx-menu{
+    display: none;
+}
+@media (max-width:940px) {
+    nav .navbar{
+        max-width: 100%;
+        padding: 0 25px;
+    }
+    nav .navbar .logo a{
+        font-size: 12px;
+    }
+    nav .navbar .links li{
+        padding: 0 10px;
+        white-space: nowrap;
+    }
+    nav .navbar .links li a{
+        font-size: 15px;
+    }
+}
+
+@media (max-width:800px){
+    nav{
+        /* position: relative; */
+    }
+    .navbar .bx-menu{
+        display: block;
+    }
+    nav .navbar .nav-links{
+        position: fixed;
+        top: 0;
+        left: -100%;
+        display: block;
+        max-width: 270px;
+        width: 100%;
+        background:  #ff9600;
+        line-height: 40px;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.5s ease;
+        z-index: 1000;
+    }
+    .navbar .nav-links .sidebar-logo{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .sidebar-logo .logo-name{
+        font-size: 15px;
+        color: #fff;
+    }
+    .sidebar-logo  i,
+    .navbar .bx-menu{
+        font-size: 30px;
+        color: #fff;
+    }
+    nav .navbar .links{
+        display: block;
+        margin-top: 10px;
+    }
+    nav .navbar .links li .arrow{
+        line-height: 40px;
+    }
+    nav .navbar .links li{
+        display: block;
+    }
+    nav .navbar .links li .sub-menu{
+        position: relative;
+        top: 0;
+        box-shadow: none;
+        display: none;
+    }
+    nav .navbar .links li .sub-menu li{
+        border-bottom: none;
+    }
+    .navbar .links li .sub-menu .more-sub-menu{
+        display: none;
+        position: relative;
+        left: 0;
+    }
+    .navbar .links li .sub-menu .more-sub-menu li{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .links li:hover .htmlcss-arrow,
+    .links li:hover .js-arrow{
+        transform: rotate(0deg);
+    }
+    .navbar .links li .sub-menu .more-sub-menu{
+        display: none;
+    }
+    .navbar .links li .sub-menu .more span{
+        /* background: red; */
+        display: flex;
+        align-items: center;
+        /* justify-content: space-between; */
+    }
+    .links li .sub-menu .more:hover .more-sub-menu{
+        display: none;
+    }
+    nav .navbar .links li:hover .htmlCss-sub-menu,
+    nav .navbar .links li:hover .js-sub-menu{
+        display: none;
+        padding: 0;
+
+    }
+    .navbar .nav-links.show1 .links .htmlCss-sub-menu,
+    .navbar .nav-links.show3 .links .js-sub-menu,
+    .navbar .nav-links.show2 .links .more .more-sub-menu{
+        display: block;
+        padding: 0;
+
+    }
+    .navbar .nav-links.show1 .links .htmlcss-arrow,
+    .navbar .nav-links.show3 .links .js-arrow{
+        transform: rotate(180deg);
+    }
+    .navbar .nav-links.show2 .links .more-arrow{
+        transform: rotate(90deg);
+    }
+}
+@media (max-width:370px){
+    nav .navbar .nav-links{
+        max-width: 100%;
+    }
+}
+
+/* altın fiyatları style */
+
+/* ✅ Genel Sayfa Ayarları */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+}
+
+/* ✅ Ana Container */
+.container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 5px;
+}
+
+/* ✅ Sayfa Başlığı */
+.main-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.updated {
+    text-align: center;
+    color: #777;
+    font-size: 0.95em;
+    margin-bottom: 25px;
+}
+
+/* ✅ Kartlar yan yana */
+.table-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+}
+
+.table-wrapper {
+    flex: 1 1 420px;        /* Genişlik esnek, başlangıç genişliği 420px */
+    max-width: 600px;       /* Maksimum genişlik */
+    min-width: 320px;       /* Minimum genişlik */
+    margin: 0;              /* Boşlukları sıfırla */
+    padding: 0;             /* İç boşlukları sıfırla */
+}
+
+
+/* ✅ Her Kart */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    padding: 20px 0;
+    flex: 1;
+    min-width: 420px;
+    max-width: 600px;
+    transition: transform 0.3s ease;
+    
+}
+
+.card:hover {
+    transform: scale(1.01);
+}
+
+/* ✅ Kart Başlığı */
+.card-header {
+    padding: 24px 20px 10px;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e6e6e6;
+    text-align: center;
+}
+
+.card-header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: #222;
+}
+
+.card-header .updated {
+    color: #888;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* ✅ Kart Gövdesi */
+.card-body {
+    padding: 20px;
+}
+
+/* ✅ Fiyat Tablosu */
+.price-table {
+    width: 100%;
+    table-layout: fixed; /* ✅ hücre genişlikleri sabit */
+    border-collapse: collapse;
+    font-size: 18px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+.price-table thead {
+    background-color: #f0c040;
+}
+
+.price-table th,
+.price-table td {
+    padding: 14px 16px;
+    text-align: right;
+    font-weight: 400;
+    font-size: 12px;
+    white-space: nowrap;       /* ✅ taşmayı engeller */
+    overflow: hidden;          /* ✅ taşıyorsa gizle */
+    text-overflow: ellipsis;   /* ✅ üç nokta ile göster */
+}
+
+
+
+.price-table th {
+    font-weight: 600;
+    text-align: center;
+    padding: 25px;
+}
+
+.price-table td:first-child,
+.price-table th:first-child {
+    text-align: left;
+    white-space: normal; /* ❗ satır kırılmasına izin ver */
+    overflow: visible;   /* ❗ taşmayı gizleme */
+    text-overflow: unset; /* ❗ kısaltmayı kaldır */
+    word-break: break-word; /* ❗ kelime uzun da olsa sığdırır */}
+
+/* ✅ Rakamlar için monospaced yazı tipi */
+.mono {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 18px;
+}
+
+
+
+
+/* ✅ Animasyon (isteğe bağlı) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+/*@media (max-width: 480px) {*/
+/*    .card-header h1 {*/
+/*        font-size: 120px;*/
+/*    }*/
+
+/*    .price-table th,*/
+/*    .price-table td {*/
+/*        padding: 6px 8px;*/
+/*    }*/
+
+/*    .price-table {*/
+/*        font-size: 12px; !* 📱 en küçük font *!*/
+/*    }*/
+
+/*    .table th, .table td {*/
+/*        font-size: 12px;*/
+/*        padding: 0.35rem;*/
+/*    }*/
+/*}*/
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #1f1f1f;
+    color: #eee;
+}
+
+body.dark-mode .card {
+    background: #2c2c2c;
+    box-shadow: 0 2px 12px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .card-header,
+body.dark-mode .card-body {
+    background-color: #2c2c2c;
+    color: #eee;
+}
+
+body.dark-mode .price-table {
+    background-color: #333;
+    color: #fff;
+}
+
+body.dark-mode .price-table thead {
+    background-color: #444;
+}
+
+#toggleTheme {
+    /*position: fixed;*/
+    top: 50px;
+    right: 20px;
+    background: #f0c040;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+
+.price-update {
+    animation: highlight 1s;
+}
+
+@keyframes highlight {
+    0% { background-color: rgba(255, 235, 59, 0.5); }
+    100% { background-color: transparent; }
+}
+
+/* 💻 Masaüstünde kartların genişliğini artır, satır kaymasını önle */
+@media (min-width: 1024px) {
+    .table-columns {
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .table-wrapper {
+        flex: 1 1 48%; /* Ekranı yarı yarıya kaplasın, esnek olsun */
+        max-width: 100%;
+    }
+
+    .price-table td:first-child {
+        white-space: nowrap;
+        word-break: normal;
+        font-size: 1.1vw;
+    }
+}
+
+
+/* Kayan yazı */
+
+
+
+.scrolling-banner {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    padding: 12px 0;
+    background-color: #f0c040;
+    color: #111;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    margin-top: 5px;
+    border-radius: 10px;
+}
+
+.scrolling-banner span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 15s linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+}
+
+body.dark-mode .scrolling-banner {
+    background-color: #444;
+    color: #f0f0f0;
+}
+
+/* ✅ Mobil Uyumluluk */
+@media (max-width: 768px) {
+
+    .table-columns {
+        flex-direction: column;
+        gap: 0 !important; /* Tablolar arası boşluk kaldırıldı */
+        font-size: 12px;
+    }
+
+    .table-wrapper {
+        flex: 1 1 100%;
+        max-width: 100%;
+        min-width: 100%;
+        margin: 0 !important;
+        padding: 0px !important;
+    }
+
+    .card {
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        min-width: 290px;
+
+    }
+
+    .price-table {
+        font-size: 23px;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 6px 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: middle;
+    }
+
+    .price-table td:first-child,
+    .price-table th:first-child {
+        width: 140px;
+        min-width: 140px;
+        max-width: 140px;
+        text-align: left;
+        font-size: 2.1vw;
+
+    }
+
+    .price-table td:nth-child(2),
+    .price-table td:nth-child(3),
+    .price-table th:nth-child(2),
+    .price-table th:nth-child(3) {
+        width: 90px;
+        text-align: right;
+        font-size: 2.1vw;
+
+    }
+
+    .price-table td i {
+        margin-right: 4px;
+        font-size: 12px;
+    }
+
+    .table th, .table td {
+        font-size: 12px;
+        padding: 0.35rem;
+    }
+
+    .scrolling-banner {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        box-sizing: border-box;
+        padding: 12px 0;
+        background-color: #f0c040;
+        color: #111;
+        font-size: 10px;
+        font-weight: 500;
+        position: relative;
+        margin-top: 5px;
+        border-radius: 10px;
+    }
+
+    .scrolling-banner span {
+        animation: marquee 25s linear infinite; /* Daha yavaş kayma */
+    }
+
+    .card {
+        min-width: 290px;
+    }
+}
+
+/*!* ✅ Tarih alanı *!*/
+/*#header-clock-wrapper {*/
+/*    !*flex-direction: column;*!*/
+/*    !*gap: 6px;*!*/
+/*    !*font-size: 13px;*!*/
+/*    !*padding: 8px 10px;*!*/
+/*    !*text-align: center;*!*/
+/*    !*word-break: break-word;*!*/
+/*    display: flex;*/
+/*    flex-wrap: nowrap;*/
+/*    align-items: center;*/
+/*    justify-content: space-between;*/
+/*    gap: 12px;*/
+/*    background-color: #f0c040;*/
+/*    padding: 10px 16px;*/
+/*    font-size: 15px;*/
+/*    font-weight: 500;*/
+/*    color: #000;*/
+/*    border-radius: 10px;*/
+/*    margin-bottom: 8px;*/
+/*}*/
+
+/*#header-clock-wrapper .clock-date,*/
+/*#header-clock-wrapper .clock-update {*/
+/*    white-space: nowrap;*/
+/*    overflow: hidden;*/
+/*    text-overflow: ellipsis;*/
+/*}*/
+
+/*#header-clock-wrapper .clock-buttons button {*/
+/*    font-size: 16px;*/
+/*    padding: 4px 6px;*/
+/*}*/
+
+/*#header-clock-wrapper .left,*/
+/*#header-clock-wrapper .right {*/
+/*    width: 100%;*/
+/*    font-size: 12px;*/
+/*    white-space: normal;*/
+/*}*/
+
+body.dark-mode #header-clock-wrapper {
+    background-color: #000000;
+    color: #ff0000;
+}
+
+/*#header-clock-wrapper .left,*/
+/*#header-clock-wrapper .right {*/
+/*    !*white-space: nowrap;*!*/
+/*    !*!*margin-bottom: 5px;*!*!*/
+/*    !*border-radius: 10px;*!*/
+/*    !*!*padding: 5px;*!*!*/
+/*    flex: 1 1 100%;*/
+/*    white-space: nowrap;*/
+/*    overflow: hidden;*/
+/*    text-overflow: ellipsis;*/
+/*}*/
+
+/* 🎯 Genel Ayarlar */
+#header-clock-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0c040;
+    padding: 10px 16px;
+    font-size: 15px;
+    color: #000;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+/* 🟢 Masaüstü görünüm */
+.left-block, .btn-block, .right-block {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.left-block {
+    flex: 1 1 auto;
+}
+
+.btn-block {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 10px;
+}
+
+.right-block {
+    flex: 1 1 auto;
+    text-align: right;
+}
+
+#header-clock-wrapper .right.flashUpdate {
+    animation: redFlash 1.5s ease-in-out infinite;
+    border-radius: 4px; /* Köşeleri yuvarlak yapmak için */
+    padding: 0 5px; /* İç boşluk eklemek için */
+}
+
+#header-clock-wrapper .btns {
+    display: flex;
+    gap: 8px;
+}
+
+@keyframes redFlash {
+    0%   { background-color: rgba(255, 200, 200, 0.7); color: #b30000; }
+    50%  { background-color: rgba(255, 0, 0, 0.9); color: #fff; }
+    100% { background-color: rgba(255, 200, 200, 0.7); color: #b30000; }
+}
+@media (max-width: 768px) {
+    #header-clock-wrapper {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        word-wrap: inherit;
+        align-items: center;
+        background-color: #f0c040;
+        padding: 6px 10px;
+        font-size: 1.6vw; /* ❗Ekrana göre küçülür */
+        font-weight: 500;
+        color: #000000;
+        margin-bottom: 2px;
+        border-radius: 10px;
+        gap: 10px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    body.dark-mode #header-clock-wrapper {
+        background-color: #000000;
+        color: #ff0000;
+    }
+
+    #header-clock-wrapper .left,
+    #header-clock-wrapper .right {
+        white-space: nowrap;
+        overflow: inherit;
+        /*text-overflow: unset;*/
+        flex-shrink: 1;
+        font-size: 1.1vw;
+    }
+
+    #header-clock-wrapper .right.flash {
+        animation: redFlash 1s ease-in-out infinite;
+    }
+
+    @keyframes redFlash {
+        0%   { background-color: #ff0000; color: #b30000; }
+        50%  { background-color: #ff0000; color: #fff; }
+        100% { background-color: #ff0000; color: #b30000; }
+    }
+
+    .table th, .table td {
+        font-size: 12px;
+        padding: 0.35rem;
+    }
+}
+
+/* Tam Ekran buton hover style */
+.btn.fullscreen {
+    /*position: fixed;*/
+    top: 50px;
+    left: 100px;
+
+}
+
+/*#toggleFullscreen {*/
+/*    position: absolute;*/
+/*    top: 50px;*/
+/*    left: 20px;*/
+/*    background: #f0c040;*/
+/*    border: none;*/
+/*    padding: 8px 10px;*/
+/*    border-radius: 6px;*/
+/*    cursor: pointer;*/
+/*    font-weight: bold;*/
+/*}*/
+
+/*.btn.fullscreen::after {*/
+/*    content: "Tam ekran modu";*/
+/*    !*position: absolute;*!*/
+/*    top: 10px;*/
+/*    left: -15px;*/
+/*    background: #001bff;*/
+/*    cursor: pointer;*/
+/*    border: none;*/
+/*    transform: translateX(45%);*/
+/*    color: #fff;*/
+/*    padding: 6px 10px;*/
+/*    border-radius: 5px;*/
+/*    white-space: nowrap;*/
+/*    opacity: 0;*/
+/*    pointer-events: none;*/
+/*    transition: 0.2s ease;*/
+/*    font-size: 11px;*/
+/*}*/
+
+.btn.fullscreen:hover::after {
+    opacity: 1;
+}
+
+/**/
+
+/* ✅ Normal modda da tablo yüksekliğini ekran boyuna göre ayarlamak için */
+body:not(.fullscreen-mode) .table-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+body:not(.fullscreen-mode) .price-table {
+    height: 100%;
+    table-layout: fixed;
+}
+
+body:not(.fullscreen-mode) .price-table tbody tr {
+    height: auto;
+}
+
+/* Responsive row paddings - küçültme işlemi */
+body:not(.fullscreen-mode) .price-table th,
+body:not(.fullscreen-mode) .price-table td {
+    padding: 2.3vh 0.3vw;
+    line-height: 1.0;
+    white-space: nowrap;
+}
+
+body:not(.fullscreen-mode) .price-table td:first-child {
+    white-space: nowrap !important;
+    overflow: hidden;
+    max-width: 100%;
+    font-size: 14px;
+    padding: 10px;
+}
+
+body:not(.fullscreen-mode) .price-table td.mono {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+
+
+/* Tam Ekran */
+/* Tam Ekran Modu için JS Tetiklemeli CSS Eklentileri */
+
+@media (max-width: 768px) {
+    .btn.fullscreen {
+        display: none !important;
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        position: relative;
+        flex-wrap: nowrap;
+    }
+
+    .navbar .bx-menu {
+        font-size: 26px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .navbar .logo {
+        margin-left: 10px;
+        flex: 1 1 auto;
+    }
+
+    .navbar .logo a {
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    .navbar .login-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+    }
+
+    .navbar .logged-user {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #fff;
+    }
+
+    .navbar .logged-user i {
+        font-size: 18px;
+    }
+
+    /* ✅ Sidebar Logo ortalaması */
+    .sidebar-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        text-align: center;
+        background-color: #ffa500;
+    }
+
+    .sidebar-logo .logo-name {
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        white-space: nowrap;
+    }
+
+    .sidebar-logo i {
+        font-size: 22px;
+        color: white;
+        cursor: pointer;
+    }
+
+    .card{
+        min-width: 290px;
+    }
+}
+
+body.fullscreen-mode .btn.fullscreen {
+    display: none !important;
+}
+
+body.fullscreen-mode .table-columns {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    padding: 1.8vh;
+    margin: -2.1vh 0px 0px 0px;
+}
+
+body.fullscreen-mode .table-wrapper {
+    flex: 1 1 48%;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+}
+
+body.fullscreen-mode .price-table {
+    font-size: 23px !important;
+}
+
+body.fullscreen-mode .price-table td.mono {
+    font-size: 1.6vw !important;
+    font-weight: bold;
+}
+
+body.fullscreen-mode .price-table td i {
+    font-size: 1.6vw;
+    margin-right: 0.6vw;
+}
+
+body.fullscreen-mode .price-table th,
+body.fullscreen-mode .price-table td {
+    padding: 0.5vw 0.3vw; /* Daha az padding */
+    line-height: 1.0;
+    white-space: nowrap;
+}
+
+body.fullscreen-mode .price-table td:first-child {
+    font-size: 1.4vw;
+    white-space: nowrap !important;
+    overflow: hidden;
+    /*text-overflow: ellipsis;*/
+    max-width: 100%;
+}
+
+body.fullscreen-mode .scrolling-banner {
+    /*position: absolute;*/
+    bottom: 17px;
+    /*left: 0;*/
+    /*width: 100%;*/
+    /*font-size: 1.2vw;*/
+    /*padding: 12px 10px;*/
+    /*box-sizing: border-box;*/
+    /*z-index: 999;*/
+
+    display: block;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0c040;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+body.fullscreen-mode .btn.fullscreen {
+    display: inline-block;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #f0c040;
+    padding: 5px 5px;
+    border-radius: 6px;
+    font-size: 10px;
+    z-index: 1000;
+    text-decoration: none;
+    color: #000;
+}
+
+body.dark-mode.fullscreen-mode .btn.fullscreen {
+    background: #1f1f1f;
+    color: #fff;
+}
+
+/* ✅ Fullscreen modda tarih ve üst menüyü göster */
+#app:fullscreen #header-clock-wrapper,
+#app:-webkit-full-screen #header-clock-wrapper,
+#app:-moz-full-screen #header-clock-wrapper,
+#app:fullscreen nav,
+#app:-webkit-full-screen nav,
+#app:-moz-full-screen nav {
+    display: flex !important;
+}
+
+body.fullscreen-mode #header-clock-wrapper,
+body.fullscreen-mode nav {
+    display: flex !important;
+}
+
+body.fullscreen-mode .table-columns {
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Tablonun çok küçük olduğu durumda satırları genişlet */
+body.fullscreen-mode .table-wrapper.expanded .price-table th,
+body.fullscreen-mode .table-wrapper.expanded .price-table td {
+    padding: 2vw 1vw;
+    font-size: 1.4vw;
+}
+
+/* Normal küçük padding */
+body.fullscreen-mode .table-wrapper.compact .price-table th,
+body.fullscreen-mode .table-wrapper.compact .price-table td {
+    padding: 0.5vw 0.3vw;
+    font-size: 1.1vw;
+}
+
+/* Tablodaki hücreler için: içerikleri dikey ve yatay ortala */
+.price-table-fiyatgonder td {
+    vertical-align: middle;
+    text-align: center; /* Yatay ortalama */
+    height: 100px;
+}
+
+/* Fiyat input alanı: hem dikey hem yatay ortalanmış görünüm */
+.price-input-fiyatgonder {
+    display: flex;
+    align-items: center;    /* Dikey ortalama */
+    justify-content: center; /* Yatay sağa hizalama */
+    text-align: right;
+    border-radius: 5px;
+    padding: 5px;
+    box-sizing: border-box;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 18px;
+    height: 100%;
+    width: 150px;
+    margin: auto;
+}
+
+#fiyatTablosu thead th:nth-child(3),
+#fiyatTablosu thead th:nth-child(4) {
+    text-align: center;
+}
+
+#fiyatTablosu thead th:nth-child(1) {
+    text-align: center;
+}
+
+#fiyatTablosu thead th:nth-child(2) {
+    text-align: left;
+}
+
+#fiyatTablosu thead th:nth-child(5) {
+    text-align: center;
+}
+
+#fiyatTablosu td:nth-child(1) {
+    vertical-align: middle;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#fiyatTablosu td:nth-child(2) {
+    vertical-align: middle;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#fiyatTablosu td:nth-child(5) {
+    vertical-align: middle;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Fiyat Gönder de text input açıklama gösterimi */
+.input-wrapper-fiyatgonder {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.tooltip-box-fiyatgonder {
+    position: absolute;
+    top: -35px; /* input'un üstünde olacak */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: opacity 0.2s ease;
+}
+
+.tooltip-box-fiyatgonder::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.input-error {
+    border: 2px solid red !important;
+}
+
+.btn-gonder-fiyatgonder {
+    margin-bottom: 20px;
+}
+
+/* Fiyat Listesi */
+#fiyatListeTablo_wrapper {
+    overflow-x: hidden !important;
+}
+
+.table-wrapper-fiyatliste {
+    max-width: 650px;       /* Maksimum genişlik */
+    min-width: 320px;       /* Minimum genişlik */
+    margin: 0;              /* Boşlukları sıfırla */
+    padding: 0;
+    flex: 1 1 48%;
+}
+
+.fiyatListeTablo thead th {
+    font-size: 13px; /* Başlık yazı boyutu */
+    color: #FF9600;
+}
+
+.fiyatListeTablo tbody td {
+    font-size: 14px; /* Satır yazı boyutu */
+}
+
+.fiyatListeTablo td,
+.fiyatListeTablo th {
+    vertical-align: middle;
+}
+
+
+
+
+
+
+
+
+/* 📱 Max 768px - Tablet ve Büyük Telefonlar */
+/*@media (max-width: 768px) {*/
+/*    .login-box .input-box {*/
+/*        width: 90vw;*/
+/*        right: 0;*/
+/*    }*/
+
+/*    .login-box .input-box input {*/
+/*        width: 100% !important;*/
+/*    }*/
+
+/*    .btn.fullscreen {*/
+/*        display: none !important;*/
+/*    }*/
+
+/*    .price-input-fiyatgonder {*/
+/*        width: 100px;*/
+/*        font-size: 16px;*/
+/*    }*/
+
+/*    .card-header h1 {*/
+/*        font-size: 22px;*/
+/*    }*/
+
+/*    .fiyatListeTablo thead th,*/
+/*    .fiyatListeTablo tbody td {*/
+/*        font-size: 12px;*/
+/*    }*/
+
+/*    .navbar .login-box {*/
+/*        width: 100%;*/
+/*        justify-content: flex-end;*/
+/*    }*/
+/*}*/
+
+/* 💻 Max 1024px - Küçük Dizüstü Ekranlar */
+@media (max-width: 1024px) {
+    .table-wrapper {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .price-table td:first-child {
+        font-size: 1.4vw;
+    }
+
+    .price-input-fiyatgonder {
+        width: 120px;
+    }
+
+    .navbar .logo a {
+        font-size: 14px;
+    }
+
+    .nav .navbar .links li a {
+        font-size: 13px;
+    }
+}
+
+
+/**/
+
+@media (max-width: 480px) {
+    .navbar .login-box {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        width: auto;
+    }
+
+    .navbar .login-box i {
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .login-box .logged-user span {
+        font-size: 13px;
+    }
+}
+
+
+
+
+@media (max-width: 430px) {
+
+    /* ✅ Tablo Genel Ayarı */
+    .price-table {
+        font-size: 12px;
+        table-layout: auto;
+        width: 100%;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 6px 4px;
+        font-size: 12px;
+        text-align: center;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+
+    .price-table td:first-child {
+        text-align: left;
+        font-size: 12.5px;
+        word-break: break-word;
+    }
+
+    /* ✅ Rakam hücreleri net görünür (fiyat kısmı) */
+    body:not(.fullscreen-mode) .price-table td.mono {
+        font-size: 13px !important;
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 100;
+        white-space: nowrap;
+        overflow: visible;
+        text-overflow: unset;
+        padding: 1px;
+    }
+    
+    body:not(.fullscreen-mode) .price-table th, body:not(.fullscreen-mode) .price-table td {
+        padding: 1.3vh 0.3vw;
+        line-height: 1.0;
+        white-space: nowrap;
+    }
+    
+    body:not(.fullscreen-mode) .price-table td:first-child {
+        white-space: nowrap !important;
+        overflow: hidden;
+        max-width: 100%;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    /* ✅ Kart & Wrapper mobil düzen */
+    .table-wrapper {
+        padding: 0 6px;
+        margin-bottom: 10px;
+    }
+
+    .card {
+        margin: 8px 4px;
+        padding: 10px 6px;
+        border-radius: 10px;
+            min-width: 290px;
+
+    }
+
+
+
+
+
+    /*#header-clock-wrapper {*/
+    /*    flex-direction: column;*/
+    /*    align-items: flex-start;*/
+    /*    gap: 6px;*/
+    /*    padding: 12px 10px;*/
+    /*    font-size: 13px;*/
+    /*}*/
+
+    /*.left-block, .right-block {*/
+    /*    width: 100%;*/
+    /*    font-size: 12.5px;*/
+    /*    white-space: normal;*/
+    /*    overflow: visible;*/
+    /*    text-align: left;*/
+    /*}*/
+
+    /*.btn-block {*/
+    /*    width: 100%;*/
+    /*    justify-content: flex-start;*/
+    /*    gap: 10px;*/
+    /*}*/
+
+    /*.btn-block button {*/
+    /*    font-size: 14px;*/
+    /*    padding: 5px 10px;*/
+    /*}*/
+
+    #header-clock-wrapper {
+        font-size: 12.5px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .mobile-hide {
+        display: none !important;
+    }
+
+    .btn-block button {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+
+    .left-block, .right-block {
+        font-size: 7px;
+    }
+
+
+    /* ✅ Navbar kullanıcı bilgisi */
+    /*.navbar .login-box {*/
+    /*    display: flex;*/
+    /*    justify-content: flex-end;*/
+    /*    margin-top: 6px;*/
+    /*}*/
+
+    /*.logged-user {*/
+    /*    font-size: 12px;*/
+    /*    gap: 6px;*/
+    /*}*/
+
+    /*.login-box i {*/
+    /*    font-size: 16px;*/
+    /*}*/
+
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        position: relative;
+    }
+
+    .navbar .bx-menu {
+        font-size: 24px;
+        color: #fff;
+        cursor: pointer;
+        margin-right: 8px;
+    }
+
+    .navbar .logo {
+        flex: 0 1 auto;
+        margin-right: auto;
+    }
+
+    .navbar .logo a {
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+        margin-left: 6px;
+    }
+
+    .navbar .login-box {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        width: 0;
+    }
+
+    .navbar .logged-user {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        color: #fff;
+    }
+
+    .navbar .logged-user i {
+        font-size: 18px;
+    }
+
+    /**/
+    .sidebar-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        text-align: center;
+        background-color: #ffa500;
+    }
+
+    .sidebar-logo .logo-name {
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        flex: none;
+        white-space: nowrap;
+    }
+
+    .sidebar-logo i {
+        font-size: 22px;
+        color: white;
+        cursor: pointer;
+    }
+}
+
+/*@media (max-width: 480px) {*/
+/*    .price-table .alis-col,*/
+/*    .price-table .satis-col {*/
+/*        width: 20%;*/
+/*    }*/
+
+/*    .price-table td:first-child,*/
+/*    .price-table th:first-child {*/
+/*        width: 30%;  kalan genişlik */
+/*    }*/
+/*}*/
+
+
+
+
+
+
+/* navbar */
